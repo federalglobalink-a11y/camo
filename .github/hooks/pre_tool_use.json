@@ -1,0 +1,24 @@
+{
+  "name": "PreToolUse: Confirm or Block risky tool usage",
+  "description": "Enforce confirmation before the agent uses potentially dangerous tools (shell, run_in_terminal, network tools).",
+  "event": "PreToolUse",
+  "policy": {
+    "block": [
+      { "tool": "run_in_terminal", "reason": "Requires explicit user confirmation before running terminal commands." }
+    ],
+    "warn": [
+      { "condition": { "tool_matches": "^shell|run_in_terminal|send_to_terminal$" }, "message": "Agent intends to run a shell/terminal command; require explicit confirmation." }
+    ],
+    "inject": [
+      { "context": "When prompting for confirmation, include: brief conversation summary, the exact command to run, and an explicit 'yes' approval from the user." }
+    ]
+  },
+  "actions": {
+    "default": "warn",
+    "on_block": "abort",
+    "on_warn": "prompt_user"
+  },
+  "requires_companion_script": true,
+  "companion_script": "check_pretool.sh",
+  "notes": "This is a draft. Specify additional tools/keywords to block or to only warn about in follow-up iteration."
+}

@@ -1,0 +1,17 @@
+{
+  "name": "SessionStart: Inject Camo repo context",
+  "description": "Provide repository-specific guidance at session start so the agent stays focused on Camo maintenance tasks.",
+  "event": "SessionStart",
+  "policy": {
+    "inject": [
+      {
+        "context": "This session is for the atmos/camo repository. Focus on maintaining the existing SSL image proxy, backend logic in server.coffee/server.js, tests under test/, documentation, and deployment configuration. Avoid unnecessary external research and do not modify unrelated files outside the repository."
+      }
+    ]
+  },
+  "actions": {
+    "default": "inject"
+  },
+  "requires_companion_script": false,
+  "notes": "This hook reinforces the repo-specific agent role and complements the existing pre_tool_use hook."
+}

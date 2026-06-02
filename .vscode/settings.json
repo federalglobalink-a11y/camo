@@ -1,0 +1,6 @@
+{
+    "workbench.cloudChanges.continueOn": "prompt",
+    "git.autofetch": true,
+    "npm.fetchOnlinePackageInfo": true,
+    "workbench.experimental.cloudChanges.autoStore": "onShutdown"
+}
